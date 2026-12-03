@@ -1,0 +1,3 @@
+# Streamlit UI; run in the existing project environment containing the trained
+# model dependencies from requirements-cnn.txt and requirements-svm.txt.
+streamlit==1.37.1

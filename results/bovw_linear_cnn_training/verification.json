@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "training_files_per_model": 2160,
+  "original_images_per_sign": 60,
+  "noise_changed_labels": [
+    0,
+    216,
+    432
+  ],
+  "final_models": 6,
+  "metric_scope": "in-sample training; not generalization accuracy",
+  "public_training": false,
+  "public_testing": false,
+  "original_sources_unchanged": true,
+  "checks": [
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 0,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 10,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 20,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 0,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 10,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 20,
+      "training_files": 2160,
+      "saved_predictions_reproduced": true,
+      "assigned_and_original_metrics_recomputed": true,
+      "training_evidence_verified": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "input_representation": "surf_heatmap+skeleton",
+  "image_size": [
+    256,
+    256
+  ],
+  "png_channels": {
+    "red": "surf_heatmap",
+    "green": "mediapipe_skeleton",
+    "blue": "unused_zero"
+  },
+  "cnn_channels": [
+    "surf_heatmap",
+    "mediapipe_skeleton"
+  ],
+  "random_seed": 42,
+  "test_fraction": 0.3,
+  "reused_existing_split": true,
+  "noise_levels": [
+    0,
+    10,
+    20
+  ],
+  "source_samples": 2160,
+  "training_samples": 1512,
+  "test_samples": 648,
+  "images_per_signer": {
+    "Areeb": 720,
+    "Ayomide": 720,
+    "Chirayu": 720
+  },
+  "validation_set": "not created",
+  "split_protocol": "signer-and-label stratified; signers shared across train and test",
+  "evaluation_note": "Preserves existing split, including known duplicate-original overlap. This is not a signer-independent evaluation."
+}

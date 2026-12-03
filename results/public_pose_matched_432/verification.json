@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "frozen_test_images": 432,
+  "evaluated_signs": 30,
+  "excluded_labels": [
+    "0",
+    "7",
+    "8",
+    "9",
+    "E",
+    "F"
+  ],
+  "test_labels_clean": true,
+  "six_models_same_test_images": true,
+  "model_and_vocabulary_hashes_unchanged": true,
+  "all_predictions_and_metrics_recomputed": true,
+  "selection_used_model_predictions": false,
+  "selection_manifest_sha256": "463f19db7879faf765e3a01cd502299e047fe28b1561590e22ee573d1d7d3dc7",
+  "selected_match_types": {
+    "full": 418,
+    "partial": 14
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "config_sha256": "98069bd7b9312605c4fa6f91d64d86a50bc711dd5d0be04036bc88747b8c14fa",
+  "training_images": 2160,
+  "unique_feature_images": 1309,
+  "original_images_per_sign": 60,
+  "training_input_sha256": "b394f94fedf05b53055c20679a57e71d19d0abc2e84d799df3e851ca4f5a3474",
+  "training_targets_sha256": "945304ca0cfb8db40eb41de0bc56daadfe49d019e4d2ee9e91a7bed0af506448",
+  "training_manifest_sha256": "c3489fac531123c69e1109970ac3fdb1193e333c39c7edac3ff25d2ab1794466",
+  "noise_level": 0,
+  "seed": 42,
+  "public_training": false,
+  "public_testing": false,
+  "architecture": {
+    "channels": [
+      16,
+      32,
+      64,
+      96
+    ],
+    "convolutions_per_block": 2,
+    "block_dropout": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "head_units": 128,
+    "head_dropout": 0.4,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "batch_size": 64,
+    "gradient_clip": 5.0,
+    "minimum_learning_rate": 1e-05,
+    "rotation_degrees": 8.0,
+    "translation_fraction": 0.04,
+    "patience": 8
+  },
+  "convolution_layers": 8,
+  "parameter_count": 412164,
+  "epochs_completed": 40,
+  "training_seconds": 350.9677853998728,
+  "pretrained": false
+}

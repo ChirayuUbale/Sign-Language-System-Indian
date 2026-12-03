@@ -1,0 +1,76 @@
+{
+  "seed": 42,
+  "test_images": 432,
+  "candidates_per_class": 100,
+  "eligible_labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "A",
+    "B",
+    "C",
+    "D",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "excluded_labels": [
+    "0",
+    "7",
+    "8",
+    "9",
+    "E",
+    "F"
+  ],
+  "max_rotation_degrees": 20.0,
+  "reflection_allowed": true,
+  "same_test_set_for_all_models": true,
+  "test_labels": "clean",
+  "selection": "same-label landmark distance; full-hand-count matches before partial; no model predictions",
+  "source_hashes": {
+    "models/bovw_linear_svm_noise_0.joblib": "a2b2b168eae92251fe47e0066b951c11427bba0e9aac3c897b1c1fe7f8bc38e7",
+    "models/bovw_linear_svm_noise_10.joblib": "15eacb959906e118ab97d1f0330f58f8a0c13c43dd0282bee9010021d350d602",
+    "models/bovw_linear_svm_noise_20.joblib": "9406635759baf5a09ac423ba2183507e755b74d4bbcccdbd3afa83fdd900cb34",
+    "models/cnn_noise_0.pt": "d121d3e0425ec449ba76db778f945df44374f1de3525e7a63922dc16af090095",
+    "models/cnn_noise_10.pt": "c6cb7bcee12de0da41f603b6ae4be9d111b4e8971502faa5a5156bc23807035e",
+    "models/cnn_noise_20.pt": "ffccb9fb9b9f81a6890617cced82cdc42377955f261eabddddfba746568c96f3",
+    "models/bovw_vocabulary.joblib": "dd095822bee72b33a3b3bc484d80f6cbc2910d9b5195e1fb99c9e1ddfe7add69"
+  },
+  "input_hashes": {
+    "Preprocessed_Data_Final/mediapipe_landmarks.csv": "a2220ff9338fbca61520a79586576eadcab6aa29abff77ca9a318d33a23dee18",
+    "results/bovw_linear_cnn_training/manifests/train_noise_0.csv": "c3489fac531123c69e1109970ac3fdb1193e333c39c7edac3ff25d2ab1794466",
+    "results/inspection/public_image_inventory.csv": "f9f229de72bd4ef847a501ed9abcbe8b520d66079561cd6c522b6e885cc97295"
+  },
+  "feature_recipe_sha256": "b2920471dc07d9160a848350f72242add836061de7ef0b1288decf2d87af010f",
+  "recipe_source_hashes": {
+    "src/feature_image_inputs.py": "d0cdc36d2272add6db5eee6c993f9b79433d34ece03a9e23e53cfd6954d1b737",
+    "src/preprocess_pipeline.py": "4a8503465b4e868de1aacef5be8a270ca069f713c7f3ab10d89d7c657c9b414f",
+    "src/build_feature_inputs.py": "685fc340089a2d4ad65df9a93d6369b298c2e73d059a5d0850dfda275e4250f3",
+    "src/features/surf_detector.py": "3b9979af9f82442533aa9f6d106c9568c6fd0af244ffff7f64f94dc15cb55bcf",
+    "src/crop_hands.py": "7465978f5ede4d60d9d6ece0538f20e1668f0e1ac23c6276232c46f7888ca278"
+  },
+  "code_hashes": {
+    "src/evaluate_public_pose_matched.py": "548279b0ba1cfbcf8835f07bbbd70f7cf5ab02c42b348589ce5c20e815caf702",
+    "src/pose_similarity.py": "b4f95ea851340a068ca6ba31027d2e6ebf5a75c490d8d47e0c8e35b89ef1d692"
+  }
+}

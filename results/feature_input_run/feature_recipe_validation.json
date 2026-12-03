@@ -1,0 +1,1159 @@
+{
+  "status": "passed",
+  "recipe_sha256": "b2920471dc07d9160a848350f72242add836061de7ef0b1288decf2d87af010f",
+  "source_code_sha256": {
+    "src/feature_image_inputs.py": "d0cdc36d2272add6db5eee6c993f9b79433d34ece03a9e23e53cfd6954d1b737",
+    "src/preprocess_pipeline.py": "4a8503465b4e868de1aacef5be8a270ca069f713c7f3ab10d89d7c657c9b414f",
+    "src/build_feature_inputs.py": "685fc340089a2d4ad65df9a93d6369b298c2e73d059a5d0850dfda275e4250f3",
+    "src/features/surf_detector.py": "3b9979af9f82442533aa9f6d106c9568c6fd0af244ffff7f64f94dc15cb55bcf",
+    "src/crop_hands.py": "7465978f5ede4d60d9d6ece0538f20e1668f0e1ac23c6276232c46f7888ca278"
+  },
+  "examples": 114,
+  "exact_heatmaps": 90,
+  "skeletons_all_exact": true,
+  "reconstructed_preprocessing_all_exact": true,
+  "maximum_heat_pixel_difference": 1,
+  "tolerance": "At most 16 of 65,536 heat-map pixels may differ by 1/255 due to floating-point rounding; skeleton and preprocessing must be exact",
+  "checks": [
+    {
+      "sample_id": "Areeb/0/0_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/1/1_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/2/2_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/3/3_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/4/4_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/5/5_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/6/6_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/7/7_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/8/8_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/9/9_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/A/A_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/B/B_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/C/C_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/D/D_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/E/E_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/F/F_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/G/G_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/H/H_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/I/I_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/J/J_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/K/K_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/L/L_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 2,
+      "heat_mean_difference": 3.0517578125e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/M/M_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/N/N_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/O/O_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/P/P_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/Q/Q_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/R/R_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/S/S_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/T/T_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/U/U_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/V/V_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/W/W_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/X/X_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/Y/Y_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/Z/Z_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/0/0_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/1/1_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/2/2_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 2,
+      "heat_mean_difference": 3.0517578125e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/3/3_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/4/4_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/5/5_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/6/6_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/7/7_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/8/8_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/9/9_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/A/A_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/B/B_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/C/C_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/D/D_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/E/E_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/F/F_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/G/G_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/H/H_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/I/I_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/J/J_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/K/K_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/L/L_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/M/M_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/N/N_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/O/O_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/P/P_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/Q/Q_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/R/R_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/S/S_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/T/T_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/U/U_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/V/V_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/W/W_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/X/X_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/Y/Y_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/Z/Z_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/0/0_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/1/1_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/2/2_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/3/3_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/4/4_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/5/5_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/6/6_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/7/7_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/8/8_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/9/9_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/A/A_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/B/B_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/C/C_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/D/D_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/E/E_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/F/F_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/G/G_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 2,
+      "heat_mean_difference": 3.0517578125e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/H/H_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/I/I_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/J/J_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/K/K_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/L/L_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/M/M_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/N/N_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/O/O_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/P/P_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/Q/Q_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/R/R_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/S/S_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/T/T_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/U/U_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/V/V_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/W/W_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/X/X_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/Y/Y_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Chirayu/Z/Z_001.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/2/2_001.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/2/2_008.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Areeb/2/2_015.png",
+      "skeleton_exact": true,
+      "heat_exact": false,
+      "heat_max_difference": 1,
+      "heat_different_pixels": 1,
+      "heat_mean_difference": 1.52587890625e-05,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/1/1_003.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/1/1_005.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    },
+    {
+      "sample_id": "Ayomide/1/1_009.png",
+      "skeleton_exact": true,
+      "heat_exact": true,
+      "heat_max_difference": 0,
+      "heat_different_pixels": 0,
+      "heat_mean_difference": 0.0,
+      "preprocessing_exact": true,
+      "preprocessing_mean_difference": 0.0
+    }
+  ]
+}

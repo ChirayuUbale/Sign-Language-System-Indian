@@ -208,6 +208,9 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Locally installed SURF dependency (install with --target).
+.svm_dependencies/
+
 # Ruff stuff:
 .ruff_cache/
 
@@ -221,3 +224,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local editor settings
+.idea/
+.vscode/

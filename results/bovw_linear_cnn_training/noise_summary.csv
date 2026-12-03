@@ -1,0 +1,4 @@
+noise_level,training_images,original_images_per_sign,unique_feature_images,changed_labels,public_images_used
+0,2160,60,1309,0,0
+10,2160,60,1309,216,0
+20,2160,60,1309,432,0

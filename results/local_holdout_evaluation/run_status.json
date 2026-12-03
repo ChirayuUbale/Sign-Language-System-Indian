@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "original_models_scored": 6,
+  "holdout_models_evaluated": 6,
+  "training_images": 1721,
+  "test_images": 439
+}

@@ -1,0 +1,2 @@
+# CNN study; uses the existing NumPy, OpenCV, scikit-learn, and Matplotlib install.
+torch==2.14.1

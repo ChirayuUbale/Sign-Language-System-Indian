@@ -1,0 +1,9 @@
+{
+  "words": 256,
+  "C": 1.0,
+  "mean_macro_f1": 0.6864434268315805,
+  "mean_accuracy": 0.6973655744556266,
+  "selection_source": "clean training only; grouped 3-fold CV; fold-specific vocabulary",
+  "fixed_across_noise_levels": true,
+  "public_samples_used": 0
+}

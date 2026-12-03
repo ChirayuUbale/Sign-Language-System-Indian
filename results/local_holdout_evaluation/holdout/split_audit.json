@@ -1,0 +1,27 @@
+{
+  "training_images": 1721,
+  "test_images": 439,
+  "classes": 36,
+  "training_groups": 1047,
+  "test_groups": 262,
+  "duplicate_group_crossings": 0,
+  "split_seed": 73,
+  "training_noisy_labels": {
+    "0": 0,
+    "10": 182,
+    "20": 365
+  },
+  "train_signers": [
+    "Areeb",
+    "Ayomide",
+    "Chirayu"
+  ],
+  "test_signers": [
+    "Areeb",
+    "Ayomide",
+    "Chirayu"
+  ],
+  "original_models_used_all_local_images": true,
+  "public_images_used": false,
+  "selection_limitation": "CNN epochs and SVM settings were chosen in the previous full-local-data run; this split did not independently select hyperparameters."
+}

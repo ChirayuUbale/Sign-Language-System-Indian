@@ -1,545 +1,363 @@
+"""Build label-noise datasets from paired SURF heat maps and skeleton images.
 
-from pathlib import Path
+PNG channels are red=SURF, green=MediaPipe skeleton, blue=zero. Existing split
+membership and noisy-label assignments are preserved. The replacement is built
+and verified before the previous label-noise output is removed.
+"""
+
+from collections import Counter
+import csv
+from io import BytesIO
+import json
+from pathlib import Path, PureWindowsPath
 import random
 import shutil
-import math
-
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
+import stat
+import tempfile
+import time
+import uuid
 
 from PIL import Image
-from sklearn.model_selection import train_test_split
 
-
-# ============================================================
-# 1. SETTINGS
-# ============================================================
 
 ROOT = Path(__file__).resolve().parent.parent
-
-DATA_FOLDER = ROOT / "Preprocessed_Data_Final"
+FEATURE_FOLDER = ROOT / "Feature_Inputs"
 OUTPUT_FOLDER = ROOT / "Label_Noise_Experiments"
-
-NOISE_LEVELS = [0, 10, 20]
+NOISE_LEVELS = (0, 10, 20)
 TEST_SIZE = 0.30
 RANDOM_SEED = 42
-
-IMAGE_EXTENSIONS = {
-    ".png", ".jpg", ".jpeg", ".bmp"
-}
-
-random.seed(RANDOM_SEED)
-np.random.seed(RANDOM_SEED)
-
-OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
-
-
-# ============================================================
-# 2. READ ORIGINAL PREPROCESSED IMAGES
-# ============================================================
-
-records = []
-
-if not DATA_FOLDER.is_dir():
-    raise FileNotFoundError(
-        f"Dataset not found: {DATA_FOLDER}"
-    )
-
-for signer_folder in sorted(DATA_FOLDER.iterdir()):
-
-    if not signer_folder.is_dir():
-        continue
-
-    signer = signer_folder.name
-
-    for label_folder in sorted(signer_folder.iterdir()):
-
-        if not label_folder.is_dir():
-            continue
-
-        label = label_folder.name
-
-        for image_path in sorted(label_folder.iterdir()):
-
-            if (
-                image_path.is_file()
-                and image_path.suffix.lower()
-                in IMAGE_EXTENSIONS
-            ):
-
-                records.append({
-                    "image_path": str(image_path.resolve()),
-                    "signer": signer,
-                    "original_label": label
-                })
-
-df = pd.DataFrame(records)
-
-if df.empty:
-    raise ValueError("No images found.")
-
-print("\n========== DATASET LOADED ==========")
-print("Total images:", len(df))
-
-print("\nImages per signer:")
-print(df.groupby("signer").size())
-
-print("\nImages per label:")
-print(df.groupby("original_label").size())
-
-signers = sorted(df["signer"].unique())
-labels = sorted(df["original_label"].unique())
-
-if len(signers) != 3:
-    raise ValueError(
-        f"Expected 3 signers, found {len(signers)}"
-    )
-
-if len(labels) != 36:
-    raise ValueError(
-        f"Expected 36 classes, found {len(labels)}"
-    )
-
-
-# ============================================================
-# 3. TRAINING / TESTING SPLIT
-# ============================================================
-
-# Stratification preserves signer-class representation.
-df["stratify_key"] = (
-    df["signer"] + "_" + df["original_label"]
+REPRESENTATION = "surf_heatmap+skeleton"
+CSV_FIELDS = (
+    "image_path", "signer", "original_label", "assigned_label", "is_noisy",
+    "sample_id", "surf_map_path", "skeleton_path", "input_representation",
 )
 
-train_df, test_df = train_test_split(
-    df,
-    test_size=TEST_SIZE,
-    random_state=RANDOM_SEED,
-    stratify=df["stratify_key"]
-)
 
-train_df = train_df.drop(
-    columns=["stratify_key"]
-).reset_index(drop=True)
-
-test_df = test_df.drop(
-    columns=["stratify_key"]
-).reset_index(drop=True)
-
-print("\n========== TRAIN / TEST SPLIT ==========")
-print("Training:", len(train_df))
-print("Testing:", len(test_df))
-
-
-# ============================================================
-# 4. COPY CLEAN TESTING IMAGES
-# ============================================================
-
-TEST_FOLDER = OUTPUT_FOLDER / "Test_Clean"
-
-# Rebuild generated test folder to avoid stale files
-if TEST_FOLDER.exists():
-    shutil.rmtree(TEST_FOLDER)
-
-test_records = []
-
-for _, row in test_df.iterrows():
-
-    source = Path(row["image_path"])
-
-    destination_dir = (
-        TEST_FOLDER / row["original_label"]
-    )
-
-    destination_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    # Include signer to prevent duplicate filenames
-    destination_name = (
-        f"{row['signer']}__{source.name}"
-    )
-
-    destination = (
-        destination_dir / destination_name
-    )
-
-    shutil.copy2(source, destination)
-
-    test_records.append({
-        "image_path": str(destination),
-        "signer": row["signer"],
-        "original_label": row["original_label"],
-        "assigned_label": row["original_label"],
-        "is_noisy": False
-    })
-
-pd.DataFrame(test_records).to_csv(
-    OUTPUT_FOLDER / "test_clean.csv",
-    index=False
-)
-
-print("Clean test images copied:", len(test_records))
+def feature_samples():
+    surf_root = FEATURE_FOLDER / "surf_map"
+    skeleton_root = FEATURE_FOLDER / "skeleton"
+    surf = {p.relative_to(surf_root).as_posix() for p in surf_root.rglob("*.png") if p.is_file()}
+    skeleton = {p.relative_to(skeleton_root).as_posix() for p in skeleton_root.rglob("*.png") if p.is_file()}
+    if not surf or surf != skeleton:
+        raise ValueError("Every SURF map must have exactly one matching skeleton PNG.")
+    samples = {}
+    for sample_id in sorted(surf):
+        parts = Path(sample_id).parts
+        if len(parts) != 3:
+            raise ValueError(f"Expected <signer>/<label>/<image>.png: {sample_id}")
+        signer, label, _ = parts
+        samples[sample_id] = {"sample_id": sample_id, "signer": signer, "original_label": label}
+    if len({s["original_label"] for s in samples.values()}) < 2:
+        raise ValueError("Label noise requires at least two classes.")
+    return samples
 
 
-# ============================================================
-# 5. GENERATE REPRODUCIBLE LABEL NOISE
-# ============================================================
-
-rng = random.Random(RANDOM_SEED)
-
-shuffled_indices = list(range(len(train_df)))
-rng.shuffle(shuffled_indices)
-
-# Keep incorrect labels consistent between experiments
-wrong_label_mapping = {}
-
-for index in shuffled_indices:
-
-    correct_label = train_df.loc[
-        index, "original_label"
-    ]
-
-    possible_labels = [
-        label
-        for label in labels
-        if label != correct_label
-    ]
-
-    wrong_label_mapping[index] = rng.choice(
-        possible_labels
-    )
+def read_csv(path):
+    with path.open(newline="", encoding="utf-8-sig") as file:
+        return list(csv.DictReader(file))
 
 
-# ============================================================
-# 6. GENERATE IMAGE DATASETS
-# ============================================================
+def sample_id_from_row(row):
+    if row.get("sample_id"):
+        return row["sample_id"]
+    stem = PureWindowsPath(row["image_path"]).stem.split("__")[-1]
+    return f"{row['signer']}/{row['original_label']}/{stem}.png"
 
-summary = []
-all_experiment_records = {}
 
-for noise_level in NOISE_LEVELS:
+def split_samples(samples):
+    train_path = OUTPUT_FOLDER / "train_noise_0.csv"
+    test_path = OUTPUT_FOLDER / "test_clean.csv"
+    if train_path.exists() or test_path.exists():
+        if not (train_path.is_file() and test_path.is_file()):
+            raise ValueError("Both existing clean split CSVs are needed to preserve membership.")
+        splits = []
+        for path in (train_path, test_path):
+            existing = read_csv(path)
+            if any(r["original_label"] != r["assigned_label"] or r["is_noisy"] != "False" for r in existing):
+                raise ValueError(f"Expected clean labels in {path.name}")
+            splits.append([samples[sample_id_from_row(r)] for r in existing])
+        train, test = splits
+        reused = True
+    else:
+        from sklearn.model_selection import train_test_split
 
-    print(
-        f"\n========== GENERATING {noise_level}% NOISE =========="
-    )
-
-    experiment_folder = (
-        OUTPUT_FOLDER / f"Noise_{noise_level}" / "train"
-    )
-
-    # Remove previous generated images for this experiment
-    if experiment_folder.exists():
-        shutil.rmtree(experiment_folder)
-
-    number_to_change = round(
-        len(train_df) * noise_level / 100
-    )
-
-    selected_indices = set(
-        shuffled_indices[:number_to_change]
-    )
-
-    experiment_records = []
-
-    for index, row in train_df.iterrows():
-
-        source = Path(row["image_path"])
-
-        original_label = row["original_label"]
-
-        is_noisy = index in selected_indices
-
-        if is_noisy:
-            assigned_label = wrong_label_mapping[index]
-        else:
-            assigned_label = original_label
-
-        # Store image in its ASSIGNED label folder.
-        # A gesture A incorrectly labelled F goes into F/.
-        destination_dir = (
-            experiment_folder / assigned_label
+        ordered = list(samples.values())
+        train, test = train_test_split(
+            ordered, test_size=TEST_SIZE, random_state=RANDOM_SEED,
+            stratify=[f"{s['signer']}_{s['original_label']}" for s in ordered],
         )
-
-        destination_dir.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        destination_name = (
-            f"{row['signer']}__"
-            f"{original_label}__"
-            f"{source.name}"
-        )
-
-        destination = (
-            destination_dir / destination_name
-        )
-
-        shutil.copy2(source, destination)
-
-        experiment_records.append({
-            "image_path": str(destination),
-            "signer": row["signer"],
-            "original_label": original_label,
-            "assigned_label": assigned_label,
-            "is_noisy": is_noisy
-        })
-
-    experiment_df = pd.DataFrame(
-        experiment_records
-    )
-
-    experiment_df.to_csv(
-        OUTPUT_FOLDER /
-        f"train_noise_{noise_level}.csv",
-        index=False
-    )
-
-    all_experiment_records[noise_level] = (
-        experiment_df
-    )
-
-    incorrect_count = int(
-        experiment_df["is_noisy"].sum()
-    )
-
-    correct_count = (
-        len(experiment_df) - incorrect_count
-    )
-
-    summary.append({
-        "noise_level": noise_level,
-        "training_images": len(experiment_df),
-        "correct_labels": correct_count,
-        "incorrect_labels": incorrect_count,
-        "test_images": len(test_df)
-    })
-
-    print("Images generated:", len(experiment_df))
-    print("Correct labels:", correct_count)
-    print("Incorrect labels:", incorrect_count)
+        reused = False
+    train_ids = [s["sample_id"] for s in train]
+    test_ids = [s["sample_id"] for s in test]
+    if (not train or not test or len(set(train_ids)) != len(train_ids)
+            or len(set(test_ids)) != len(test_ids) or set(train_ids) & set(test_ids)
+            or set(train_ids) | set(test_ids) != set(samples)):
+        raise ValueError("Split membership must cover all feature samples exactly once.")
+    return train, test, reused
 
 
-# ============================================================
-# 7. SAVE SUMMARY
-# ============================================================
-
-summary_df = pd.DataFrame(summary)
-
-summary_df.to_csv(
-    OUTPUT_FOLDER / "noise_summary.csv",
-    index=False
-)
-
-print("\n========== EXPERIMENT SUMMARY ==========")
-print(summary_df.to_string(index=False))
-
-
-# ============================================================
-# 8. GRAPH: TRAINING / TESTING DISTRIBUTION
-# ============================================================
-
-fig, ax = plt.subplots(figsize=(8, 5))
-
-bars = ax.bar(
-    ["Training", "Testing"],
-    [len(train_df), len(test_df)]
-)
-
-ax.bar_label(bars, padding=3)
-
-ax.set_title("Dataset Training and Testing Split")
-ax.set_ylabel("Number of Images")
-
-ax.set_ylim(0, len(train_df) * 1.15)
-
-plt.tight_layout()
-
-plt.savefig(
-    OUTPUT_FOLDER / "train_test_split.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close(fig)
+def build_plans(samples, train, test):
+    labels = sorted({s["original_label"] for s in samples.values()})
+    rng = random.Random(RANDOM_SEED)
+    indices = list(range(len(train)))
+    rng.shuffle(indices)
+    wrong_labels = {
+        i: rng.choice([label for label in labels if label != train[i]["original_label"]])
+        for i in indices
+    }
+    plans = {}
+    for level in NOISE_LEVELS:
+        name = f"train_noise_{level}"
+        selected = set(indices[:round(len(train) * level / 100)])
+        plans[name] = [
+            dict(sample, assigned_label=wrong_labels[i] if i in selected else sample["original_label"],
+                 is_noisy=i in selected)
+            for i, sample in enumerate(train)
+        ]
+        # Preserve previous assignments even if their random ordering differs.
+        old_path = OUTPUT_FOLDER / f"{name}.csv"
+        if old_path.is_file():
+            old = read_csv(old_path)
+            old_by_id = {sample_id_from_row(r): r for r in old}
+            if len(old_by_id) != len(old) or set(old_by_id) != {s["sample_id"] for s in train}:
+                raise ValueError(f"Training sample membership differs in {old_path.name}")
+            for record in plans[name]:
+                previous = old_by_id[record["sample_id"]]
+                assigned = previous["assigned_label"]
+                noisy = assigned != record["original_label"]
+                if assigned not in labels or (previous["is_noisy"] == "True") != noisy:
+                    raise ValueError(f"Invalid noisy-label record in {old_path.name}")
+                record.update(assigned_label=assigned, is_noisy=noisy)
+        if sum(r["is_noisy"] for r in plans[name]) != round(len(train) * level / 100):
+            raise ValueError(f"Incorrect number of noisy labels in {name}")
+    plans["test_clean"] = [dict(s, assigned_label=s["original_label"], is_noisy=False) for s in test]
+    noise10 = {r["sample_id"]: r["assigned_label"] for r in plans["train_noise_10"] if r["is_noisy"]}
+    noise20 = {r["sample_id"]: r["assigned_label"] for r in plans["train_noise_20"] if r["is_noisy"]}
+    if any(noise20.get(key) != value for key, value in noise10.items()):
+        raise ValueError("10% noisy samples and assignments must be a subset of the 20% version.")
+    return plans
 
 
-# ============================================================
-# 9. GRAPH: CORRECT VS INCORRECT LABELS
-# ============================================================
-
-x = np.arange(len(NOISE_LEVELS))
-width = 0.35
-
-fig, ax = plt.subplots(figsize=(10, 6))
-
-bars1 = ax.bar(
-    x - width / 2,
-    summary_df["correct_labels"],
-    width,
-    label="Correct Labels"
-)
-
-bars2 = ax.bar(
-    x + width / 2,
-    summary_df["incorrect_labels"],
-    width,
-    label="Incorrect Labels"
-)
-
-ax.set_xticks(x)
-ax.set_xticklabels(
-    [f"{level}%" for level in NOISE_LEVELS]
-)
-
-ax.set_title(
-    "Correct vs Incorrect Training Labels"
-)
-
-ax.set_xlabel("Label Noise Level")
-ax.set_ylabel("Number of Images")
-
-ax.legend()
-
-ax.bar_label(bars1, padding=3)
-ax.bar_label(bars2, padding=3)
-
-ax.set_ylim(
-    0,
-    summary_df["training_images"].max() * 1.15
-)
-
-plt.tight_layout()
-
-plt.savefig(
-    OUTPUT_FOLDER / "label_noise_comparison.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close(fig)
+def combined_png(sample_id):
+    with Image.open(FEATURE_FOLDER / "surf_map" / sample_id) as heatmap:
+        with Image.open(FEATURE_FOLDER / "skeleton" / sample_id) as skeleton:
+            if heatmap.mode != "L" or skeleton.mode != "L" or heatmap.size != skeleton.size:
+                raise ValueError(f"Feature pair must have matching grayscale dimensions: {sample_id}")
+            if heatmap.size != (256, 256):
+                raise ValueError(f"Expected 256x256 feature images: {sample_id}")
+            combined = Image.merge("RGB", (heatmap, skeleton, Image.new("L", heatmap.size, 0)))
+            stream = BytesIO()
+            combined.save(stream, format="PNG")
+            return stream.getvalue()
 
 
-# ============================================================
-# 10. VISUALIZE 12 INCORRECTLY LABELLED IMAGES
-# ============================================================
+def destination_for(split, row):
+    original_name = Path(row["sample_id"]).name
+    if split == "test_clean":
+        return Path("Test_Clean") / row["assigned_label"] / f"{row['signer']}__{original_name}"
+    level = split.removeprefix("train_noise_")
+    name = f"{row['signer']}__{row['original_label']}__{original_name}"
+    return Path(f"Noise_{level}") / "train" / row["assigned_label"] / name
 
-demo_df = all_experiment_records[20]
 
-noisy_examples = demo_df[
-    demo_df["is_noisy"]
-]
+def write_csv(path, fields, records):
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(records)
 
-sample_count = min(
-    12,
-    len(noisy_examples)
-)
 
-if sample_count > 0:
+def write_dataset(stage, plans):
+    cache = {}
+    for split, records in plans.items():
+        csv_records = []
+        for row in records:
+            sample_id = row["sample_id"]
+            if sample_id not in cache:
+                cache[sample_id] = combined_png(sample_id)
+            relative = destination_for(split, row)
+            destination = stage / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(cache[sample_id])
+            csv_records.append(dict(
+                row, image_path=(Path(OUTPUT_FOLDER.name) / relative).as_posix(),
+                surf_map_path=(Path("Feature_Inputs/surf_map") / sample_id).as_posix(),
+                skeleton_path=(Path("Feature_Inputs/skeleton") / sample_id).as_posix(),
+                input_representation=REPRESENTATION,
+            ))
+        write_csv(stage / f"{split}.csv", CSV_FIELDS, csv_records)
+        print(f"Built {split}: {len(records)} combined images, {sum(r['is_noisy'] for r in records)} wrong labels", flush=True)
+    return cache
 
-    samples = noisy_examples.sample(
-        n=sample_count,
-        random_state=RANDOM_SEED
-    )
 
-    fig, axes = plt.subplots(
-        3, 4,
-        figsize=(15, 11)
-    )
+def write_charts(stage, plans, cache):
+    import matplotlib
 
-    axes = axes.flatten()
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
 
-    for ax, (_, row) in zip(
-        axes,
-        samples.iterrows()
-    ):
+    train_count = len(plans["train_noise_0"])
+    test_count = len(plans["test_clean"])
+    fig, ax = plt.subplots(figsize=(8, 5))
+    bars = ax.bar(["Training", "Testing"], [train_count, test_count])
+    ax.bar_label(bars, padding=3)
+    ax.set(title="SURF heat map + skeleton: train/test split", ylabel="Images")
+    ax.set_ylim(0, train_count * 1.15)
+    fig.tight_layout()
+    fig.savefig(stage / "train_test_split.png", dpi=160)
+    plt.close(fig)
 
-        with Image.open(row["image_path"]) as img:
-            image = img.convert("RGB").copy()
+    fig, ax = plt.subplots(figsize=(9, 5))
+    wrong = [sum(r["is_noisy"] for r in plans[f"train_noise_{level}"]) for level in NOISE_LEVELS]
+    correct = [train_count - count for count in wrong]
+    positions = list(range(len(NOISE_LEVELS)))
+    for offset, values, label in ((-0.18, correct, "Correct labels"), (0.18, wrong, "Wrong labels")):
+        bars = ax.bar([x + offset for x in positions], values, width=0.36, label=label)
+        ax.bar_label(bars, padding=3)
+    ax.set(xticks=positions, xticklabels=[f"{n}%" for n in NOISE_LEVELS],
+           ylabel="Training images", title="SURF heat map + skeleton: label noise")
+    ax.set_ylim(0, train_count * 1.15)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(stage / "label_noise_comparison.png", dpi=160)
+    plt.close(fig)
 
-        ax.imshow(image)
+    noisy = [r for r in plans["train_noise_20"] if r["is_noisy"]]
+    examples = random.Random(RANDOM_SEED).sample(noisy, min(12, len(noisy)))
+    if examples:
+        fig, axes = plt.subplots(3, 4, figsize=(12, 10))
+        for ax in axes.flat:
+            ax.axis("off")
+        for ax, row in zip(axes.flat, examples):
+            with Image.open(BytesIO(cache[row["sample_id"]])) as image:
+                ax.imshow(image)
+            ax.set_title(f"{row['signer']} | true: {row['original_label']} | assigned: {row['assigned_label']}", fontsize=9)
+        fig.suptitle("20% label noise | red: SURF heat map | green: skeleton")
+        fig.tight_layout()
+        fig.savefig(stage / "noisy_image_examples.png", dpi=160)
+        plt.close(fig)
 
-        ax.set_title(
-            f"Signer: {row['signer']}\n"
-            f"Original: {row['original_label']}\n"
-            f"Assigned: {row['assigned_label']}",
-            fontsize=10
-        )
-
-        ax.axis("off")
-
-    for ax in axes[sample_count:]:
-        ax.axis("off")
-
-    plt.suptitle(
-        "Examples of Incorrect Labels (20% Noise)",
-        fontsize=16
-    )
-
-    plt.tight_layout()
-
-    plt.savefig(
-        OUTPUT_FOLDER / "noisy_image_examples.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
+    examples = random.Random(RANDOM_SEED).sample(sorted(cache), min(4, len(cache)))
+    fig, axes = plt.subplots(len(examples), 3, figsize=(9, 3 * len(examples)), squeeze=False)
+    for axes_row, sample_id in zip(axes, examples):
+        with Image.open(BytesIO(cache[sample_id])) as image:
+            red, green, _ = image.split()
+            for ax, layer, title in zip(axes_row, (red, green, image), ("SURF heat map", "MediaPipe skeleton", "Combined input")):
+                ax.imshow(layer, cmap="gray", vmin=0, vmax=255)
+                ax.set_title(f"{title}\n{sample_id}", fontsize=9)
+                ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(stage / "feature_fusion_preview.png", dpi=160)
     plt.close(fig)
 
 
-# ============================================================
-# 11. FINAL VERIFICATION
-# ============================================================
+def verify_dataset(stage, plans, cache):
+    expected_paths = set()
+    for split, records in plans.items():
+        saved = read_csv(stage / f"{split}.csv")
+        if len(saved) != len(records):
+            raise ValueError(f"CSV row count does not match {split}")
+        for row, csv_row in zip(records, saved):
+            relative = destination_for(split, row)
+            expected_paths.add(relative)
+            if (stage / relative).read_bytes() != cache[row["sample_id"]]:
+                raise ValueError(f"Saved feature image differs: {relative}")
+            if (csv_row["image_path"] != (Path(OUTPUT_FOLDER.name) / relative).as_posix()
+                    or csv_row["assigned_label"] != row["assigned_label"]
+                    or csv_row["is_noisy"] != str(row["is_noisy"])):
+                raise ValueError(f"Saved CSV metadata differs: {relative}")
+    actual_paths = {p.relative_to(stage) for name in ("Noise_0", "Noise_10", "Noise_20", "Test_Clean")
+                    for p in (stage / name).rglob("*.png")}
+    if actual_paths != expected_paths:
+        raise ValueError("Saved image files do not exactly match split records.")
+    print(f"Verified all {len(expected_paths)} saved images and their CSV labels.", flush=True)
 
-print("\n========== FINAL VERIFICATION ==========")
 
-original_train_paths = set(
-    train_df["image_path"]
-)
+def checked_output_path(path, prefix):
+    resolved = path.resolve()
+    if resolved.parent != ROOT or resolved != ROOT / path.name or not path.name.startswith(prefix):
+        raise ValueError(f"Refusing to replace or remove a path outside the output location: {path}")
+    return resolved
 
-original_test_paths = set(
-    test_df["image_path"]
-)
 
-assert not (
-    original_train_paths & original_test_paths
-), "Training and testing images overlap."
+def retry_file_operation(operation):
+    """Allow short-lived Windows sharing locks from sync/indexing to clear."""
+    for attempt in range(12):
+        try:
+            return operation()
+        except OSError as error:
+            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == 11:
+                raise
+            time.sleep(1)
 
-for noise_level in NOISE_LEVELS:
 
-    experiment_df = (
-        all_experiment_records[noise_level]
-    )
+def remove_build_folder(path, prefix):
+    path = checked_output_path(path, prefix)
 
-    expected = round(
-        len(train_df) * noise_level / 100
-    )
+    def clear_readonly(function, filename, error_info):
+        target = Path(filename)
+        if not target.stat().st_mode & stat.S_IWRITE:
+            target.chmod(target.stat().st_mode | stat.S_IWRITE)
+            function(filename)
+        else:
+            raise error_info[1]
 
-    actual = int(
-        experiment_df["is_noisy"].sum()
-    )
+    retry_file_operation(lambda: shutil.rmtree(path, onerror=clear_readonly) if path.exists() else None)
 
-    assert actual == expected
 
-    assert (
-        experiment_df["original_label"]
-        != experiment_df["assigned_label"]
-    ).sum() == expected
+def replace_output(stage):
+    destination = checked_output_path(OUTPUT_FOLDER, "Label_Noise_Experiments")
+    stage = checked_output_path(stage, ".label-noise-build-")
+    backup = checked_output_path(ROOT / f".label-noise-backup-{uuid.uuid4().hex}", ".label-noise-backup-")
+    had_previous = destination.exists()
+    if had_previous:
+        retry_file_operation(lambda: destination.rename(backup))
+    try:
+        retry_file_operation(lambda: stage.rename(destination))
+    except OSError:
+        if had_previous:
+            retry_file_operation(lambda: backup.rename(destination))
+        raise
+    if had_previous:
+        remove_build_folder(backup, ".label-noise-backup-")
 
-    assert all(
-        Path(path).is_file()
-        for path in experiment_df["image_path"]
-    )
 
-    print(
-        f"{noise_level}% verified: "
-        f"{len(experiment_df)} images, "
-        f"{actual} incorrect labels"
-    )
+def main():
+    samples = feature_samples()
+    train, test, reused = split_samples(samples)
+    plans = build_plans(samples, train, test)
+    print(f"Source: paired SURF heat maps + MediaPipe skeletons ({len(samples)} samples)", flush=True)
+    print(f"Training: {len(train)} | testing: {len(test)} | reused existing split: {reused}", flush=True)
+    stage = Path(tempfile.mkdtemp(prefix=".label-noise-build-", dir=ROOT))
+    try:
+        cache = write_dataset(stage, plans)
+        summary = [dict(noise_level=level, training_images=len(train),
+                        correct_labels=len(train) - sum(r["is_noisy"] for r in plans[f"train_noise_{level}"]),
+                        incorrect_labels=sum(r["is_noisy"] for r in plans[f"train_noise_{level}"]),
+                        test_images=len(test)) for level in NOISE_LEVELS]
+        write_csv(stage / "noise_summary.csv", tuple(summary[0]), summary)
+        metadata = {
+            "input_representation": REPRESENTATION,
+            "image_size": [256, 256],
+            "png_channels": {"red": "surf_heatmap", "green": "mediapipe_skeleton", "blue": "unused_zero"},
+            "cnn_channels": ["surf_heatmap", "mediapipe_skeleton"],
+            "random_seed": RANDOM_SEED, "test_fraction": len(test) / len(samples),
+            "reused_existing_split": reused, "noise_levels": list(NOISE_LEVELS),
+            "source_samples": len(samples), "training_samples": len(train), "test_samples": len(test),
+            "images_per_signer": dict(Counter(s["signer"] for s in samples.values())),
+            "validation_set": "not created",
+            "split_protocol": "signer-and-label stratified; signers shared across train and test",
+            "evaluation_note": "Preserves existing split, including known duplicate-original overlap. This is not a signer-independent evaluation.",
+        }
+        (stage / "dataset_info.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+        write_charts(stage, plans, cache)
+        verify_dataset(stage, plans, cache)
+        replace_output(stage)
+    finally:
+        if stage.exists():
+            remove_build_folder(stage, ".label-noise-build-")
+    print(f"Replaced previous label-noise images with verified SURF+skeleton images: {OUTPUT_FOLDER}")
 
-print("\nClean testing images:", len(test_df))
-print("All datasets verified.")
-print("Output:", OUTPUT_FOLDER)
-print("\nLABEL NOISE EXPERIMENT COMPLETED")
+
+if __name__ == "__main__":
+    main()
