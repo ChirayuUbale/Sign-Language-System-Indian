@@ -1,10 +1,4 @@
-"""Collect webcam images in data/<signer>/<label>/<label>_001.png.
 
-Restored from the original collection script, with resumable numbered filenames.
-Default settings: A-Z and 0-9, 20 images per sign, 15 seconds to prepare,
-and 2 seconds between captures. Keep both hands inside the green rectangle.
-Press S to capture immediately, or Q / Escape to quit.
-"""
 
 from __future__ import annotations
 

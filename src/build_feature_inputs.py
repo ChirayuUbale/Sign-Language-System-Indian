@@ -7,7 +7,10 @@ from pathlib import Path, PureWindowsPath
 import cv2
 import numpy as np
 
-import preprocess_pipeline as pp
+if __package__:
+    from . import preprocess_pipeline as pp
+else:
+    import preprocess_pipeline as pp
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"

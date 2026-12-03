@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "final_models": 6,
+  "training_images_each": 2160,
+  "public_training": false,
+  "public_testing": false,
+  "report": "training_report.pdf",
+  "verification": "passed"
+}

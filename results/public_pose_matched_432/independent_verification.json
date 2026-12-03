@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "public_source_files_verified": 432,
+  "local_training_images_replayed": 2160,
+  "selection_reproduced_from_frozen_audit": true,
+  "feature_hashes_verified": 432,
+  "fresh_surf_descriptor_pairs_verified": 30,
+  "evaluated_model_replays": [
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 0,
+      "accuracy": 0.09722222222222222,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "E": 96,
+        "A": 49,
+        "M": 44,
+        "F": 22,
+        "N": 20
+      }
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 10,
+      "accuracy": 0.09259259259259259,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "E": 92,
+        "M": 42,
+        "A": 32,
+        "B": 31,
+        "F": 27
+      }
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 20,
+      "accuracy": 0.06481481481481481,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "E": 105,
+        "M": 43,
+        "A": 40,
+        "B": 23,
+        "N": 20
+      }
+    },
+    {
+      "model": "CNN",
+      "noise_level": 0,
+      "accuracy": 0.07407407407407407,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "A": 99,
+        "H": 95,
+        "E": 48,
+        "R": 38,
+        "Y": 35
+      }
+    },
+    {
+      "model": "CNN",
+      "noise_level": 10,
+      "accuracy": 0.07407407407407407,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "5": 105,
+        "E": 91,
+        "A": 67,
+        "P": 28,
+        "H": 24
+      }
+    },
+    {
+      "model": "CNN",
+      "noise_level": 20,
+      "accuracy": 0.0787037037037037,
+      "public_predictions_reproduced": true,
+      "original_training_predictions_reproduced": true,
+      "most_common_predictions": {
+        "E": 72,
+        "H": 70,
+        "5": 51,
+        "Z": 34,
+        "B": 31
+      }
+    }
+  ],
+  "representation": {
+    "local_training": {
+      "images": 2160,
+      "images_without_skeleton": 71,
+      "median_skeleton_height_fraction": 0.359375,
+      "median_skeleton_width_fraction": 0.359375
+    },
+    "public_pose_matched": {
+      "images": 432,
+      "images_without_skeleton": 0,
+      "median_skeleton_height_fraction": 0.75,
+      "median_skeleton_width_fraction": 0.59375
+    },
+    "note": "The bounding box uses nonzero pixels of the 64x64 skeleton channel; differences describe input framing and do not prove a cause of errors."
+  }
+}

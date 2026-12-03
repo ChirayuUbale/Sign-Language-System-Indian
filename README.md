@@ -1,82 +1,77 @@
-﻿# Indian-Sign-Language-System
+# Indian-Sign-Language-System
 
-Signer-independent Indian Sign Language (A–Z) recognition: SURF+BoVW+SVM vs. CNN, tested on a multi-signer dataset with controlled label noise.
+Indian Sign Language recognition for A-Z and 0-9 using SURF features, a BoVW + linear SVM, and a two-channel CNN. Training-label noise is compared at 0%, 10%, and 20%.
 
-## Dataset
+## Project files
 
-The original images are stored in `data/`, organized by signer and sign class. The dataset contains 2,160 images across Areeb, Ayomide, and Chirayu (720 per signer).
+| Path | Purpose |
+| --- | --- |
+| `data/` | Original photographs organized by signer and sign. |
+| `Download data/` | Public dataset used for separate evaluation. |
+| `Preprocessed_Data_Final/` | Preprocessed photographs, hand landmarks, and preprocessing records. |
+| `Feature_Inputs/` | SURF heat maps, skeleton images, and exported feature arrays. |
+| `Label_Noise_Experiments/` | Combined feature images, original split CSVs, assigned labels, and noise metadata. |
+| `src/` | Collection, preprocessing, feature generation, training, and evaluation code. |
+| `results/` | Saved models, vocabularies, manifests, feature caches, predictions, reports, and verification records. |
+| `.svm_dependencies/` | Locally installed Mahotas SURF provider. Its package files are needed for imports. |
+| `requirements*.txt` | Dependency specifications for the project, CNN, SURF provider, and optional UI. |
 
-## Collecting images
+The primary trained models are in `results/bovw_linear_cnn_training/models/`:
 
-`src/collection.py` captures webcam images for A-Z and 0-9, saving clean color crops as `data/<signer>/<label>/<label>_001.png`. It resumes existing folders without overwriting images and skips signs that already meet the target of 20 images. Each sign starts with 15 seconds to prepare, followed by one photo every 2 seconds. Keep both hands inside the green rectangle; press **S** to capture immediately or **Q / Escape** to quit.
+- `bovw_linear_svm_noise_0.joblib`, `bovw_linear_svm_noise_10.joblib`, and `bovw_linear_svm_noise_20.joblib`
+- `bovw_vocabulary.joblib`
+- `cnn_noise_0.pt`, `cnn_noise_10.pt`, and `cnn_noise_20.pt`
 
-```bash
-python src/collection.py                         # prompts for the signer name
-python src/collection.py --signer NewSigner       # collects all 36 signs
-python src/collection.py --signer Chirayu --labels A B --goal 25
+Their exact full-training manifests are in `results/bovw_linear_cnn_training/manifests/`. These use all 2,160 self-collected samples and differ from the original 1,512-training/648-test split under `Label_Noise_Experiments/`. Keep each run's manifests with its models.
+
+The results folder retains the completed primary training run and the final local and pose-matched public evaluations. `results/feature_input_run/` now contains only the three input manifests and recipe validation required by the current code. `results/inspection/` retains the source catalogs and public inventory used for verification. See `results/README.md` for the remaining folders.
+
+Classification reports are in `results/model_metrics/`: `model_metrics_report.pdf`, `metrics_summary.csv`, `per_class_metrics.csv`, and confusion-matrix images and CSVs. Rebuild them with `python -B -m src.report_model_metrics`. Training diagnostics, local holdout scores, and pose-matched public scores are labeled separately.
+
+## Use the saved experiment
+
+Run commands from the repository root with an environment containing NumPy, OpenCV, Pillow, MediaPipe, scikit-learn, PyTorch, Matplotlib, joblib, and threadpoolctl. The local Mahotas binaries in this checkout target Python 3.11 on Windows. If the SURF provider must be reinstalled:
+
+```powershell
+python -m pip install --target .svm_dependencies --no-deps -r requirements-svm.txt
 ```
 
-The last command adds five new photos each for A and B when those folders already contain 20 images. Use `--camera 1` to select another webcam, or `--help` for timing options. The crop uses the original collector's proportions and preserves the camera's resolution without resizing or preprocessing.
+Verify the primary saved models and reproduce their recorded training predictions:
 
-## Preprocessing Experiments
-
-The notebooks in `Experiment/` show image preprocessing steps used to explore the Indian Sign Language dataset. Each notebook takes a deterministic sample of 30 images: 10 from each signer (Areeb, Ayomide, and Chirayu), using random seed 42. The notebooks display image results; they do not calculate coverage percentages or write measurement CSV files.
-
-### Techniques
-
-| Notebook | Method and settings | Visual output |
-| --- | --- | --- |
-| [HSV Colour Space Conversion](<Experiment/HSV Colour Space Conversion.ipynb>) | Converts OpenCV BGR images to HSV and splits the H, S, and V channels. | Original image, grayscale channel views, and hue histogram. |
-| [Skin Colour Thresholding](<Experiment/Skin Colour Thresholding.ipynb>) | Applies `cv2.inRange` with HSV lower bound `[0, 30, 40]` and upper bound `[25, 255, 255]`. | Original image beside the binary skin-color mask. |
-| [Image Binarization](<Experiment/Image Binarization.ipynb>) | Applies a threshold of 127 to the `cv2.inRange` mask. | Threshold mask beside binary result. The range mask is already binary, so this threshold does not change which pixels are selected. |
-| [Gaussian Blurring](<Experiment/Gaussian Blurring.ipynb>) | Applies a 5x5 Gaussian blur with sigma 0 to the threshold mask. | Mask before and after blur. |
-| [Median Filtering](<Experiment/Median Filtering.ipynb>) | Applies a 5x5 median filter to the threshold mask. | Mask before and after filtering. |
-| [Morphological Operations](<Experiment/Morphological Operations.ipynb>) | Uses a 5x5 elliptical kernel for opening followed by closing. | Original mask, opened mask, and closed mask. |
-| [Maximum Contour Extraction](<Experiment/Maximum Contour Extraction.ipynb>) | Applies opening and closing, finds external contours, and outlines the largest contour. | Original image with the largest detected contour drawn in green. |
-| [Canny Edge Detection](<Experiment/Canny Edge Detection.ipynb>) | Applies opening and closing, fills the largest external contour, then runs Canny with thresholds 50 and 150. | Extracted contour region and its Canny edges. |
-
-### Saved images
-
-Each notebook contains its sample visualizations. Image-only contact sheets are also saved in `preprocessing_outputs/`:
-
-- [HSV conversion images](<preprocessing_outputs/hsv_colour_space_conversion_images.png>)
-- [Skin thresholding images](<preprocessing_outputs/skin_colour_thresholding_images.png>)
-- [Binarization images](<preprocessing_outputs/image_binarization_images.png>)
-- [Gaussian blur images](<preprocessing_outputs/gaussian_blurring_images.png>)
-- [Median filter images](<preprocessing_outputs/median_filtering_images.png>)
-- [Morphological operation images](<preprocessing_outputs/morphological_operations_images.png>)
-- [Maximum contour images](<preprocessing_outputs/maximum_contour_extraction_images.png>)
-- [Canny edge images](<preprocessing_outputs/canny_edge_detection_images.png>)
-
-### Notes
-
-The HSV threshold is an exploratory color mask, not a hand annotation. It may include clothing or background pixels and miss parts of a hand under different lighting or camera conditions. The filters and contour operations change the mask but do not establish that the hand was segmented correctly. Use annotated hand masks to evaluate segmentation quality, and a held-out signer split to evaluate recognition performance.
-
-## CNN Feature Inputs
-
-`src/build_feature_inputs.py` runs SURF on the images in `Preprocessed_Data_Final/` and writes to `Feature_Inputs/`:
-
-- `surf_map/`: SURF keypoint heat map for each image
-- `skeleton/`: MediaPipe skeleton on a black background, drawn from `mediapipe_landmarks.csv`
-- `surf_keypoints/`: SURF keypoints and 64-value descriptors (`.npz`)
-- `feature_log.csv` and `preview.png`
-
-`src/preprocess_pipeline.py` is a copy of `src/Preprocesspipeline` from the PreprocessingPipeline branch, renamed so its functions can be imported.
-
-`src/features/cnn_inputs.py` stacks the preprocessed image, SURF map and skeleton into 100x100x3 arrays for the `Label_Noise_Experiments` splits.
-
-```bash
-python src/build_feature_inputs.py --limit 10   # test on 10 images
-python src/build_feature_inputs.py              # all images
-python src/features/cnn_inputs.py --export      # writes Feature_Inputs/stacked_100/<split>.npz
+```powershell
+python -B -m src.train_label_noise_models --phase verify --resume
 ```
 
-SURF is patented and is not included in the OpenCV pip wheels. Build OpenCV with it enabled (Python 3.12 or lower for MediaPipe 0.10.14):
+Resume their existing training configuration:
 
-```bash
-pip uninstall -y opencv-python opencv-contrib-python
-CMAKE_ARGS="-DOPENCV_ENABLE_NONFREE=ON" ENABLE_CONTRIB=1 \
-  pip install --no-binary opencv-contrib-python opencv-contrib-python==4.11.0.86
+```powershell
+python -B -u -m src.train_label_noise_models --resume
 ```
 
-Note: `data/` contains exact duplicate images (1,309 unique out of 2,160), so 375 of the 648 images in `Label_Noise_Experiments/Test_Clean` also appear in training.
+These commands require the saved configuration, source code, manifests, and feature caches to match. The report is `results/bovw_linear_cnn_training/training_report.pdf`; metrics are in `training_results.csv`. Those metrics describe in-sample training performance. Separate evaluation artifacts are under `results/local_holdout_evaluation/` and `results/public_pose_matched_432/`.
+
+Recheck the saved pose-matched public evaluation:
+
+```powershell
+python -B -m src.verify_public_pose_matched
+```
+
+## Prepare data when needed
+
+```powershell
+python src/collection.py --signer NewSigner
+python src/preprocess_pipeline.py
+python src/build_feature_inputs.py
+python src/create_labelnnoise.py
+python src/features/cnn_inputs.py --export
+```
+
+The label-noise generator rebuilds `Label_Noise_Experiments/`; use it when intentionally regenerating that dataset. Combined PNGs store the SURF heat map in red, skeleton in green, and zero in blue. The original exported CNN arrays are 100x100x2; the primary training runner resizes the two feature channels to 64x64x2. Preserve each model's recorded input format.
+
+`src/evaluate_public_pose_matched.py` and `src/evaluate_local_holdout.py` support the final evaluation workflows. `src/prepare_public_test_sample.py` also provides the SURF extraction helpers used in training. Public source photos, combined test inputs, descriptors, and clean test labels are retained for evaluation.
+
+## Optional interface
+
+`streamlit_app.py`, `.streamlit/config.toml`, and `requirements-streamlit.txt` are retained. The app currently imports the absent `src/web_prediction.py` and references absent `SVM_Experiments/` and `CNN_Experiments/` artifacts, so the interface needs those dependencies restored before it can run.
+
+Unit-test scripts, exploratory notebooks, preprocessing contact sheets, obsolete raw-image label-noise and balancing scripts, editor settings, the unused virtual environment, email drafts, Python bytecode caches, and old execution logs have been removed. The results cleanup also removed superseded runs and their models, completed optimizer checkpoints, duplicate source snapshots, exploratory outputs, and optional image exports. Final model weights, vocabularies, labels, feature caches needed for replay, metrics, and reports remain at their existing paths.

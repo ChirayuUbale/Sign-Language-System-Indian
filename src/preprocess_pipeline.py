@@ -36,8 +36,6 @@ MODEL_COMPLEXITY = 1
 DRAW_LANDMARKS = True
 DRAW_CONNECTIONS = True
 
-# HSV, binarization and Canny are analysis-only.
-# They do not erase pixels from the final image.
 RUN_RESEARCH_ANALYSIS = True
 
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp"}
@@ -133,8 +131,6 @@ def calculate_safe_crop(image, detected_hands):
 
     height, width = image.shape[:2]
 
-    # If one or zero hands are detected, do not crop.
-    # This prevents cutting off an undetected hand.
     if (
         REQUIRE_TWO_HANDS_FOR_CROP
         and len(detected_hands) < 2

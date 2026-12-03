@@ -1,0 +1,56 @@
+[
+  {
+    "words": 128,
+    "fold": 0,
+    "vocabulary_training_samples": 1465,
+    "validation_samples": 695,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "a0914ecfc2b2011a747b09ba34b1738f426938ae200566e1ba76e3a20fc3616a",
+    "public_samples_used": 0
+  },
+  {
+    "words": 128,
+    "fold": 1,
+    "vocabulary_training_samples": 1435,
+    "validation_samples": 725,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "4c2241274fd886300090af6f3064beca9bd38af9ba75d78144ede14cc70bf922",
+    "public_samples_used": 0
+  },
+  {
+    "words": 128,
+    "fold": 2,
+    "vocabulary_training_samples": 1420,
+    "validation_samples": 740,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "2a4b4b7f732a36cc5dbe25514a609069d200a0d87bf0da407a52773deb6735f2",
+    "public_samples_used": 0
+  },
+  {
+    "words": 256,
+    "fold": 0,
+    "vocabulary_training_samples": 1465,
+    "validation_samples": 695,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "a0914ecfc2b2011a747b09ba34b1738f426938ae200566e1ba76e3a20fc3616a",
+    "public_samples_used": 0
+  },
+  {
+    "words": 256,
+    "fold": 1,
+    "vocabulary_training_samples": 1435,
+    "validation_samples": 725,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "4c2241274fd886300090af6f3064beca9bd38af9ba75d78144ede14cc70bf922",
+    "public_samples_used": 0
+  },
+  {
+    "words": 256,
+    "fold": 2,
+    "vocabulary_training_samples": 1420,
+    "validation_samples": 740,
+    "duplicate_group_crossings": 0,
+    "vocabulary_training_ids_sha256": "2a4b4b7f732a36cc5dbe25514a609069d200a0d87bf0da407a52773deb6735f2",
+    "public_samples_used": 0
+  }
+]

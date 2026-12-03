@@ -1,0 +1,13 @@
+{
+  "selected_epochs": 40,
+  "minimum_clean_validation_loss": 0.1957839863561528,
+  "clean_validation_accuracy_at_selected_epoch": 0.951048951048951,
+  "selection_epochs_completed": 40,
+  "maximum_epochs": 40,
+  "selection_training_images": 1731,
+  "selection_validation_images": 429,
+  "duplicate_group_crossings": 0,
+  "public_samples_used": 0,
+  "final_protocol": "initialize from scratch; refit all 2160 files for selected epochs at every noise level",
+  "fixed_across_noise_levels": true
+}

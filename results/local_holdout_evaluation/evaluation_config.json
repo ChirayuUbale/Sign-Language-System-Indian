@@ -1,0 +1,7 @@
+{
+  "split_seed": 73,
+  "folds": 5,
+  "source_config_sha256": "bc987dba5fef73032d180ee3b1a8f316911bd0c000829a097e24f8d268ea41f3",
+  "source_cache_sha256": "f21d4257c744aefb095d97d9b2ab3e79de477c9b286b58540964c75cadfddc22",
+  "script_sha256": "2a144d54fc0ef10fe729c2efcbf4c4e7fae83e26d256ad6dec9ed07f5549a30e"
+}

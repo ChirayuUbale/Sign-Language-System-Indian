@@ -1,0 +1,20 @@
+{
+  "config_sha256": "98069bd7b9312605c4fa6f91d64d86a50bc711dd5d0be04036bc88747b8c14fa",
+  "training_images": 2160,
+  "unique_feature_images": 1309,
+  "original_images_per_sign": 60,
+  "training_input_sha256": "b394f94fedf05b53055c20679a57e71d19d0abc2e84d799df3e851ca4f5a3474",
+  "training_targets_sha256": "a8fe8e669da70e7e5c15f4b2cb6bbdba160cff2656ec319a37b8e14df1be7bcd",
+  "training_manifest_sha256": "1115afcebe4ae1c74a17e994f44a52a8372a76fa8247010c56205c90ebb644df",
+  "noise_level": 10,
+  "seed": 42,
+  "public_training": false,
+  "public_testing": false,
+  "C": 1.0,
+  "vocabulary_size": 256,
+  "feature_dimensions": 512,
+  "fit_iterations": 12,
+  "training_seconds": 0.21100290003232658,
+  "vocabulary_sha256": "dd095822bee72b33a3b3bc484d80f6cbc2910d9b5195e1fb99c9e1ddfe7add69",
+  "classifier": "LinearSVC"
+}

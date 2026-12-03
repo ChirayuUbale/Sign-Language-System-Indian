@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "local_feature_files_verified": 2160,
+  "training_images": 1721,
+  "test_images": 439,
+  "duplicate_group_crossings": 0,
+  "unique_test_feature_groups": 262,
+  "model_replays": [
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 0,
+      "sample_correct": 319,
+      "samples": 439,
+      "accuracy": 0.7266514806378133,
+      "checkpoint_predictions_reproduced": true
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 10,
+      "sample_correct": 275,
+      "samples": 439,
+      "accuracy": 0.6264236902050114,
+      "checkpoint_predictions_reproduced": true
+    },
+    {
+      "model": "BoVW + linear SVM",
+      "noise_level": 20,
+      "sample_correct": 266,
+      "samples": 439,
+      "accuracy": 0.6059225512528473,
+      "checkpoint_predictions_reproduced": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 0,
+      "sample_correct": 409,
+      "samples": 439,
+      "accuracy": 0.9316628701594533,
+      "checkpoint_predictions_reproduced": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 10,
+      "sample_correct": 396,
+      "samples": 439,
+      "accuracy": 0.9020501138952164,
+      "checkpoint_predictions_reproduced": true
+    },
+    {
+      "model": "CNN",
+      "noise_level": 20,
+      "sample_correct": 384,
+      "samples": 439,
+      "accuracy": 0.8747152619589977,
+      "checkpoint_predictions_reproduced": true
+    }
+  ]
+}

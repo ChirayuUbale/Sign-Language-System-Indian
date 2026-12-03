@@ -1,0 +1,7 @@
+model,noise_level,samples,correct,accuracy,macro_f1,scope,training_overlap
+BoVW + linear SVM,0,648,648,1.0,1.0,in_sample_former_test_folder,648
+BoVW + linear SVM,10,648,601,0.9274691358024691,0.9274730690475638,in_sample_former_test_folder,648
+BoVW + linear SVM,20,648,545,0.8410493827160493,0.8411092482150615,in_sample_former_test_folder,648
+CNN,0,648,645,0.9953703703703703,0.9953201100259924,in_sample_former_test_folder,648
+CNN,10,648,624,0.9629629629629629,0.9620313413054328,in_sample_former_test_folder,648
+CNN,20,648,596,0.9197530864197531,0.9195262775391737,in_sample_former_test_folder,648

@@ -1,0 +1,49 @@
+{
+  "candidate_images": 3000,
+  "eligible_signs": 30,
+  "test_images": 432,
+  "test_counts": {
+    "1": 15,
+    "2": 14,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 14,
+    "A": 14,
+    "B": 15,
+    "C": 15,
+    "D": 14,
+    "G": 14,
+    "H": 14,
+    "I": 14,
+    "J": 14,
+    "K": 14,
+    "L": 14,
+    "M": 14,
+    "N": 15,
+    "O": 15,
+    "P": 14,
+    "Q": 15,
+    "R": 14,
+    "S": 14,
+    "T": 15,
+    "U": 15,
+    "V": 14,
+    "W": 14,
+    "X": 14,
+    "Y": 15,
+    "Z": 14
+  },
+  "candidate_match_types": {
+    "full": 2894,
+    "unmatched": 15,
+    "partial": 91
+  },
+  "selected_match_types": {
+    "full": 418,
+    "partial": 14
+  },
+  "collected_reference_groups": 1091,
+  "used_model_predictions": false,
+  "selection_manifest_sha256": "463f19db7879faf765e3a01cd502299e047fe28b1561590e22ee573d1d7d3dc7"
+}

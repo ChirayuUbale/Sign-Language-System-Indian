@@ -1,0 +1,2 @@
+# Additional SURF provider; the other dependencies are already used by the project.
+mahotas==1.4.19

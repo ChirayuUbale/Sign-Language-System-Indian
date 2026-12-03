@@ -1,0 +1,10 @@
+{
+  "source": "all 2160 self-collected training samples",
+  "vocabulary_size": 256,
+  "histogram_dimensions": 512,
+  "descriptor_dimensions": 64,
+  "training_sample_ids_sha256": "47a5fe372fc33a20d55c28db8f779ba60b0caa88472b52acc39d49f78bf80b1a",
+  "training_sample_count": 2160,
+  "public_samples_used": 0,
+  "vocabulary_sha256": "dd095822bee72b33a3b3bc484d80f6cbc2910d9b5195e1fb99c9e1ddfe7add69"
+}
